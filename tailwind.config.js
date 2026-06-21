@@ -1,0 +1,75 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: [
+          "Manrope",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+          '"Apple Color Emoji"',
+          '"Segoe UI Emoji"',
+          '"Segoe UI Symbol"',
+          '"Noto Color Emoji"',
+        ],
+      },
+      colors: {
+        main: "rgb(var(--main) / <alpha-value>)",
+        mainText: "rgb(var(--mainText) / <alpha-value>)",
+        mainHover: "rgb(var(--mainHover) / <alpha-value>)",
+        from: "rgb(var(--from) / <alpha-value>)",
+        to: "rgb(var(--to) / <alpha-value>)",
+      },
+      backgroundImage: {
+        default:
+          "linear-gradient(to bottom right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / var(--tw-bg-opacity, 0.9)))",
+        "shadow-circle":
+          "radial-gradient(circle, rgb(var(--main)), rgb(var(--main) / 0) 75%)",
+        "shadow-circle-grayscale":
+          "radial-gradient(circle, rgb(200 200 200), rgb(200 200 200 / 0) 75%)",
+      },
+      boxShadow: {
+        tablet:
+          "inset 0 0 0 0.0625rem rgb(var(--from)), inset 0 0 0.0625rem 0.1875rem rgb(var(--main) / .5)",
+        "tablet-grayscale":
+          "inset 0 0 0 0.0625rem rgb(var(--from)), inset 0 0 0.0625rem 0.1875rem rgb(255 255 255 / .5)",
+        sensors:
+          "0 3.75rem rgb(255 255 255 / .05), 0 4.875rem rgb(255 255 255 / .05)",
+        sensors2: "0 0 0.0625rem 0.0625rem rgb(255 255 255 / .05)",
+        btn: "2.75rem 0 rgb(0 0 0 / .5)",
+      },
+      dropShadow: {
+        light: "0.125rem 0.125rem 0.0625rem rgb(var(--from) / 0.25)",
+        menu: "0 0 0.5rem rgb(var(--main) / 0.5)",
+        white: "0 0 0.5rem rgb(255 255 255 / 0.5)",
+      },
+      keyframes: {
+        rotate: {
+          to: { transform: "rotate(360deg)" },
+        },
+        dash: {
+          "0%": { strokeDasharray: "1, 200", strokeDashoffset: "0" },
+          "50%": { strokeDasharray: "89, 200", strokeDashoffset: "-35" },
+          "100%": { strokeDasharray: "89, 200", strokeDashoffset: "-124" },
+        },
+        progress: {
+          "0%": { width: "100%" },
+          "100%": { width: "0%" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+      },
+      animation: {
+        rotate: "rotate 1.5s linear infinite",
+        dash: "dash 1.75s ease-in-out infinite",
+        progress: "progress var(--timeout, 5s) linear",
+        "fade-in": "fade-in 0.2s ease",
+      },
+    },
+  },
+  plugins: [],
+};

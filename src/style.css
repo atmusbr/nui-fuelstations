@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-size: 1rem;
+    --main: 88 101 242;
+    --mainText: 255 255 255;
+    --mainHover: 70 80 193;
+    --from: 2 3 18;
+    --to: 3 5 31;
+}
+
+@media screen and (max-width: 800px), screen and (max-height: 600px) {
+    :root {
+        font-size: 0.3rem;
+    }
+}
+@media screen and (min-width: 800px) and (min-height: 600px) {
+    :root {
+        font-size: 0.425rem;
+    }
+}
+@media screen and (min-width: 1000px) and (min-height: 700px) {
+    :root {
+        font-size: 0.55rem;
+    }
+}
+@media screen and (min-width: 1100px) and (min-height: 700px) {
+    :root {
+        font-size: 0.6rem;
+    }
+}
+@media screen and (min-width: 1300px) and (min-height: 700px) {
+    :root {
+        font-size: 0.7rem;
+    }
+}
+@media screen and (min-width: 1400px) and (min-height: 700px) {
+    :root {
+        font-size: 0.75rem;
+    }
+}
+@media screen and (min-width: 1600px) and (min-height: 800px) {
+    :root {
+        font-size: 0.8rem;
+    }
+}
+@media screen and (min-width: 1750px) and (min-height: 900px) {
+    :root {
+        font-size: 0.9rem;
+    }
+}
+@media screen and (min-width: 1850px) and (min-height: 1000px) {
+    :root {
+        font-size: 1rem;
+    }
+}
+
+* {
+    user-select: none;
+    letter-spacing: 0.025em;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    /* Todos os anéis (ring-*) são internos por padrão. */
+    --tw-ring-inset: inset;
+}
+
+* img {
+    pointer-events: none;
+}
+
+* input {
+    user-select: text;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-weight: 300;
+    color: rgb(255 255 255);
+}
+
+.scrollbar-hide {
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Transições */
+.fade-enter-active,
+.fade-leave-active {
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.5s;
+}
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.fade-down-enter-active,
+.fade-down-leave-active {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
+}
+.fade-down-enter-from,
+.fade-down-leave-to {
+    transform: translateY(0.5rem);
+    opacity: 0;
+}
+
+.zoom-enter-active,
+.zoom-leave-active {
+    transition-property: all;
+    transition-duration: 0.5s;
+    transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.zoom-enter-from,
+.zoom-leave-to {
+    transform: scale(0);
+    opacity: 0;
+}
+
+.top-center-move,
+.top-center-enter-active,
+.top-center-leave-active {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.3s;
+}
+.top-center-enter-from,
+.top-center-leave-to {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+.top-center-leave-active {
+    position: absolute;
+}
+
+/* Máscaras SVG da bomba de combustível */
+.mask-gas-border,
+.mask-gas-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.mask-gas-border {
+    background-color: rgb(255 255 255 / 0.2);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M308.4,27.7H203.8c-18.3,0-33.1,14.9-33.1,33.1v55.5c0,18.3,14.9,33.1,33.1,33.1h104.6c18.3,0,33.1-14.9,33.1-33.1V60.8C341.5,42.5,326.7,27.7,308.4,27.7z M335.5,116.3c0,15-12.2,27.1-27.1,27.1H203.8c-15,0-27.1-12.2-27.1-27.1V60.8c0-15,12.2-27.1,27.1-27.1h104.6c15,0,27.1,12.2,27.1,27.1V116.3z'/%3E%3Cpath d='M391.1,37.3l-11.5,11.5l33.1,33.1v16.8c-8.3,8.2-12.9,12.8-21.1,21.1v51.9h11.5V363c0,13.6-11.1,24.7-24.7,24.7h-8.9h-3.2V46.9c0-25.9-21-46.9-46.9-46.9H192.8c-25.9,0-46.9,21-46.9,46.9v434.3h-10.9h-14.6V512h271.6v-30.8h-14.6h-10.9v-74.4h3.2h8.9c24.2,0,43.8-19.7,43.8-43.8V171.6l11.5,0V80L391.1,37.3z M427.9,165.6l-11.5,0V363c0,20.9-17,37.8-37.8,37.8h-18.2v86.4h25.6V506H126.3v-18.8h25.6V46.9c0-22.6,18.4-40.9,40.9-40.9h126.6c22.6,0,40.9,18.4,40.9,40.9v346.7h18.2c16.9,0,30.7-13.8,30.7-30.7V165.6h-11.5v-43.4c7.2-7.2,11.7-11.7,19.4-19.3l1.8-1.8V79.4l-30.6-30.6l3-3l36.7,36.7V165.6z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M308.4,27.7H203.8c-18.3,0-33.1,14.9-33.1,33.1v55.5c0,18.3,14.9,33.1,33.1,33.1h104.6c18.3,0,33.1-14.9,33.1-33.1V60.8C341.5,42.5,326.7,27.7,308.4,27.7z M335.5,116.3c0,15-12.2,27.1-27.1,27.1H203.8c-15,0-27.1-12.2-27.1-27.1V60.8c0-15,12.2-27.1,27.1-27.1h104.6c15,0,27.1,12.2,27.1,27.1V116.3z'/%3E%3Cpath d='M391.1,37.3l-11.5,11.5l33.1,33.1v16.8c-8.3,8.2-12.9,12.8-21.1,21.1v51.9h11.5V363c0,13.6-11.1,24.7-24.7,24.7h-8.9h-3.2V46.9c0-25.9-21-46.9-46.9-46.9H192.8c-25.9,0-46.9,21-46.9,46.9v434.3h-10.9h-14.6V512h271.6v-30.8h-14.6h-10.9v-74.4h3.2h8.9c24.2,0,43.8-19.7,43.8-43.8V171.6l11.5,0V80L391.1,37.3z M427.9,165.6l-11.5,0V363c0,20.9-17,37.8-37.8,37.8h-18.2v86.4h25.6V506H126.3v-18.8h25.6V46.9c0-22.6,18.4-40.9,40.9-40.9h126.6c22.6,0,40.9,18.4,40.9,40.9v346.7h18.2c16.9,0,30.7-13.8,30.7-30.7V165.6h-11.5v-43.4c7.2-7.2,11.7-11.7,19.4-19.3l1.8-1.8V79.4l-30.6-30.6l3-3l36.7,36.7V165.6z'/%3E%3C/svg%3E");
+}
+
+.mask-gas-content {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M126.3,506v-18.8h25.6V46.9c0-22.6,18.4-40.9,40.9-40.9h126.6c22.6,0,40.9,18.4,40.9,40.9v346.7h18.2c16.9,0,30.7-13.8,30.7-30.7V165.6h-11.5v-43.4c7.2-7.2,11.7-11.7,19.4-19.3l1.8-1.8V79.4l-30.6-30.6l3-3l36.7,36.7v83.1l-11.5,0V363c0,20.9-17,37.8-37.8,37.8h-18.2v86.4h25.6V506H126.3z M203.8,27.7c-18.3,0-33.1,14.9-33.1,33.1v55.5c0,18.3,14.9,33.1,33.1,33.1h104.6c18.3,0,33.1-14.9,33.1-33.1V60.8c0-18.3-14.9-33.1-33.1-33.1H203.8z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M126.3,506v-18.8h25.6V46.9c0-22.6,18.4-40.9,40.9-40.9h126.6c22.6,0,40.9,18.4,40.9,40.9v346.7h18.2c16.9,0,30.7-13.8,30.7-30.7V165.6h-11.5v-43.4c7.2-7.2,11.7-11.7,19.4-19.3l1.8-1.8V79.4l-30.6-30.6l3-3l36.7,36.7v83.1l-11.5,0V363c0,20.9-17,37.8-37.8,37.8h-18.2v86.4h25.6V506H126.3z M203.8,27.7c-18.3,0-33.1,14.9-33.1,33.1v55.5c0,18.3,14.9,33.1,33.1,33.1h104.6c18.3,0,33.1-14.9,33.1-33.1V60.8c0-18.3-14.9-33.1-33.1-33.1H203.8z'/%3E%3C/svg%3E");
+}
