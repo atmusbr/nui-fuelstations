@@ -5,5 +5,8 @@ defineProps({
 </script>
 
 <template>
-  <div class="rounded-full size-3 min-w-3" :style="{ backgroundColor: color }"></div>
+  <div
+    class="rounded-full size-3 min-w-3"
+    :style="{ backgroundColor: color }"
+  ></div>
 </template>

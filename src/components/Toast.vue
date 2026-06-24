@@ -23,9 +23,18 @@ const color = (type) =>
         class="size-9 min-w-9 min-h-9 bg-from/80 rounded flex items-center justify-center"
         :style="{ color: color(toast.type) }"
       >
-        <NotificationAlert v-if="toast.type === 'amarelo'" class="size-6 min-w-max" />
-        <NotificationSuccess v-if="toast.type === 'verde'" class="size-6 min-w-max" />
-        <NotificationError v-if="toast.type === 'vermelho'" class="size-6 min-w-max" />
+        <NotificationAlert
+          v-if="toast.type === 'amarelo'"
+          class="size-6 min-w-max"
+        />
+        <NotificationSuccess
+          v-if="toast.type === 'verde'"
+          class="size-6 min-w-max"
+        />
+        <NotificationError
+          v-if="toast.type === 'vermelho'"
+          class="size-6 min-w-max"
+        />
       </div>
       <div>
         <h1 class="font-bold">{{ toast.title }}</h1>
@@ -38,7 +47,10 @@ const color = (type) =>
       <div class="absolute bottom-0 left-0 w-full h-1 bg-from/20">
         <div
           class="w-0 h-full animate-progress"
-          :style="{ backgroundColor: color(toast.type), '--timeout': `${toast.timeout}ms` }"
+          :style="{
+            backgroundColor: color(toast.type),
+            '--timeout': `${toast.timeout}ms`,
+          }"
         ></div>
       </div>
     </li>

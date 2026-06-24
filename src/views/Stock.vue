@@ -67,7 +67,10 @@ onMounted(() => {
       description="Veja o estoque de combustível do seu posto de combustível. Você também pode alterar o preço do litro de combustível do seu posto."
     />
     <div class="flex-1 flex items-stretch gap-6 overflow-hidden">
-      <Loading v-if="loading" text="Buscando dados do estoque de combustível." />
+      <Loading
+        v-if="loading"
+        text="Buscando dados do estoque de combustível."
+      />
       <template v-else>
         <div class="flex-1 flex justify-center items-center">
           <div class="relative size-full">
@@ -88,13 +91,12 @@ onMounted(() => {
               <p>{{ formatNumber(maxStock || 0) }}</p>
             </Card>
           </div>
-          <Card class="flex-1 flex flex-col justify-center items-center gap-4 px-10">
+          <Card
+            class="flex-1 flex flex-col justify-center items-center gap-4 px-10"
+          >
             <p class="text-white/50">Preço por litro de combustível</p>
             <p class="text-8xl font-semibold">
-              {{ theme.currency
-              }}{{
-                formatPrice(price || 0)
-              }}
+              {{ theme.currency }}{{ formatPrice(price || 0) }}
             </p>
             <template v-if="settings.permissions.Stock.Edit">
               <div class="w-full my-2">

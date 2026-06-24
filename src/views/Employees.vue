@@ -36,7 +36,9 @@ const target = computed(() =>
 );
 
 const sortedEmployees = computed(() =>
-  [...employees.value].sort((a, b) => a.Hierarchy - b.Hierarchy || a.Passport - b.Passport),
+  [...employees.value].sort(
+    (a, b) => a.Hierarchy - b.Hierarchy || a.Passport - b.Passport,
+  ),
 );
 
 const canDemote = (passport, hierarchy) =>
@@ -63,9 +65,9 @@ const openInvite = (value) => {
 const confirmInvite = () => {
   if (!invitePassport.value) return;
   loadingInvite.value = true;
-  fetchNui("InviteEmployee", { Passport: parseInt(invitePassport.value) }).finally(
-    () => openInvite(false),
-  );
+  fetchNui("InviteEmployee", {
+    Passport: parseInt(invitePassport.value),
+  }).finally(() => openInvite(false));
 };
 
 // Demitir
@@ -83,18 +85,22 @@ const confirmDismiss = () => {
   fetchNui("DismissEmployee", { Passport: targetPassport.value })
     .then((ok) => {
       if (!ok) return;
-      const i = employees.value.findIndex((e) => e.Passport == targetPassport.value);
+      const i = employees.value.findIndex(
+        (e) => e.Passport == targetPassport.value,
+      );
       if (i > -1) employees.value.splice(i, 1);
     })
     .finally(() => openDismiss(false));
 };
 
 const hierarchyEmployee = (passport, mode) => {
-  fetchNui("HierarchyEmployee", { Passport: passport, Mode: mode }).then((ok) => {
-    if (!ok) return;
-    const emp = employees.value.find((e) => e.Passport == passport);
-    if (emp) mode == "Promote" ? emp.Hierarchy-- : emp.Hierarchy++;
-  });
+  fetchNui("HierarchyEmployee", { Passport: passport, Mode: mode }).then(
+    (ok) => {
+      if (!ok) return;
+      const emp = employees.value.find((e) => e.Passport == passport);
+      if (emp) mode == "Promote" ? emp.Hierarchy-- : emp.Hierarchy++;
+    },
+  );
 };
 
 // Transferir posse
@@ -118,7 +124,8 @@ const confirmTransfer = () => {
 };
 
 onMounted(() => {
-  if (!settings.permissions.Employees.View) return router.push({ name: "Home" });
+  if (!settings.permissions.Employees.View)
+    return router.push({ name: "Home" });
   loading.value = true;
   fetchNui("Employees")
     .then((data) => {
@@ -138,7 +145,8 @@ onMounted(() => {
       <template #append>
         <div class="flex items-center gap-2">
           <Card class="py-1.5 px-3 text-sm whitespace-nowrap">
-            {{ employees.length }}<span class="text-white/50"> / {{ settings.maxGroup }}</span>
+            {{ employees.length
+            }}<span class="text-white/50"> / {{ settings.maxGroup }}</span>
           </Card>
           <ButtonNew
             v-if="settings.permissions.Employees.Create"
@@ -150,7 +158,10 @@ onMounted(() => {
     </PageTitle>
     <div class="flex-1 flex flex-col overflow-hidden">
       <Loading v-if="loading" text="Buscando funcionários no sistema." />
-      <Empty v-else-if="employees.length <= 0" text="Nenhum funcionário encontrado." />
+      <Empty
+        v-else-if="employees.length <= 0"
+        text="Nenhum funcionário encontrado."
+      />
       <template v-else>
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-center w-[12%] min-w-[12%]">Passaporte</div>
@@ -159,17 +170,27 @@ onMounted(() => {
           <div class="p-3 text-center w-[20%] min-w-[20%]">Atividade</div>
           <div class="p-3 text-center w-[14%] min-w-[14%]">Ações</div>
         </div>
-        <div class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="(employee, i) in sortedEmployees"
             :key="i"
             class="flex items-center w-full odd:bg-white/5 odd:rounded-md"
           >
-            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{ employee.Passport }}</div>
+            <div class="p-3 text-center w-[12%] min-w-[12%] truncate">{{
+              employee.Passport
+            }}</div>
             <div class="p-3 text-left flex-1 truncate">{{ employee.Name }}</div>
-            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{ settings.hierarchy[employee.Hierarchy - 1] }}</div>
-            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{ employee.Status }}</div>
-            <div class="p-3 text-center w-[14%] min-w-[14%] truncate flex items-center justify-center gap-1.5">
+            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{
+              settings.hierarchy[employee.Hierarchy - 1]
+            }}</div>
+            <div class="p-3 text-center w-[20%] min-w-[20%] truncate">{{
+              employee.Status
+            }}</div>
+            <div
+              class="p-3 text-center w-[14%] min-w-[14%] truncate flex items-center justify-center gap-1.5"
+            >
               <ActionButton
                 v-if="settings.player.Level === 1"
                 type="primary"
@@ -242,7 +263,9 @@ onMounted(() => {
       <div v-if="target" class="w-full flex flex-col items-center text-center">
         <p class="text-white/50">
           Você tem certeza que deseja demitir
-          <strong class="font-extrabold" :class="theme.grayscale ? 'text-white' : 'text-main'"
+          <strong
+            class="font-extrabold"
+            :class="theme.grayscale ? 'text-white' : 'text-main'"
             >#{{ target.Passport }} - {{ target.Name }}</strong
           >?
         </p>
@@ -250,7 +273,11 @@ onMounted(() => {
     </Dialog>
 
     <Dialog
-      :show="showTransfer && settings.player.Level === 1 && settings.player.Passport !== target?.Passport"
+      :show="
+        showTransfer &&
+        settings.player.Level === 1 &&
+        settings.player.Passport !== target?.Passport
+      "
       title="Transferir Posse"
       :icon="Crown"
       confirm-text="Sim"
@@ -261,7 +288,9 @@ onMounted(() => {
       <div v-if="target" class="w-full flex flex-col items-center text-center">
         <p class="text-white/50">
           Você tem certeza que deseja transferir a posse<br />para
-          <strong class="font-extrabold" :class="theme.grayscale ? 'text-white' : 'text-main'"
+          <strong
+            class="font-extrabold"
+            :class="theme.grayscale ? 'text-white' : 'text-main'"
             >#{{ target.Passport }} - {{ target.Name }}</strong
           >?
         </p>

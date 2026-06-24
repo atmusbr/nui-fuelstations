@@ -15,28 +15,125 @@ import Home from "@icons/Home";
 import Chart from "@icons/Chart";
 
 const colors = [
-  { Value: 5, Label: "Amarelo", Prepend: { Component: markRaw(SelectColor), Props: { color: "#eec64e" } } },
-  { Value: 38, Label: "Azul", Prepend: { Component: markRaw(SelectColor), Props: { color: "#2c6db8" } } },
-  { Value: 3, Label: "Azul claro", Prepend: { Component: markRaw(SelectColor), Props: { color: "#5db6e5" } } },
-  { Value: 0, Label: "Branco", Prepend: { Component: markRaw(SelectColor), Props: { color: "#ffffff" } } },
-  { Value: 40, Label: "Cinza", Prepend: { Component: markRaw(SelectColor), Props: { color: "#4c4c4c" } } },
-  { Value: 47, Label: "Laranja", Prepend: { Component: markRaw(SelectColor), Props: { color: "#ff9a18" } } },
-  { Value: 8, Label: "Rosa", Prepend: { Component: markRaw(SelectColor), Props: { color: "#fe7ac3" } } },
-  { Value: 50, Label: "Roxo", Prepend: { Component: markRaw(SelectColor), Props: { color: "#8a6de3" } } },
-  { Value: 2, Label: "Verde", Prepend: { Component: markRaw(SelectColor), Props: { color: "#71cb71" } } },
-  { Value: 52, Label: "Verde escuro", Prepend: { Component: markRaw(SelectColor), Props: { color: "#416c41" } } },
-  { Value: 1, Label: "Vermelho", Prepend: { Component: markRaw(SelectColor), Props: { color: "#e03232" } } },
-  { Value: 76, Label: "Vermelho escuro", Prepend: { Component: markRaw(SelectColor), Props: { color: "#782323" } } },
+  {
+    Value: 5,
+    Label: "Amarelo",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#eec64e" } },
+  },
+  {
+    Value: 38,
+    Label: "Azul",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#2c6db8" } },
+  },
+  {
+    Value: 3,
+    Label: "Azul claro",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#5db6e5" } },
+  },
+  {
+    Value: 0,
+    Label: "Branco",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#ffffff" } },
+  },
+  {
+    Value: 40,
+    Label: "Cinza",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#4c4c4c" } },
+  },
+  {
+    Value: 47,
+    Label: "Laranja",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#ff9a18" } },
+  },
+  {
+    Value: 8,
+    Label: "Rosa",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#fe7ac3" } },
+  },
+  {
+    Value: 50,
+    Label: "Roxo",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#8a6de3" } },
+  },
+  {
+    Value: 2,
+    Label: "Verde",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#71cb71" } },
+  },
+  {
+    Value: 52,
+    Label: "Verde escuro",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#416c41" } },
+  },
+  {
+    Value: 1,
+    Label: "Vermelho",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#e03232" } },
+  },
+  {
+    Value: 76,
+    Label: "Vermelho escuro",
+    Prepend: { Component: markRaw(SelectColor), Props: { color: "#782323" } },
+  },
 ];
 
 const icons = [
-  { Value: 478, Label: "Caixa", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/box.png" } } },
-  { Value: 84, Label: "Caveira", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/skull.png" } } },
-  { Value: 1, Label: "Círculo", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/circle.png" } } },
-  { Value: 304, Label: "Estrela", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/star.png" } } },
-  { Value: 66, Label: "Interrogação", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/question.png" } } },
-  { Value: 8, Label: "Marcador", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/waypoint.png" } } },
-  { Value: 361, Label: "Posto", Prepend: { Component: markRaw(SelectImage), Props: { src: "./images/blips/jerrycan.png" } } },
+  {
+    Value: 478,
+    Label: "Caixa",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/box.png" },
+    },
+  },
+  {
+    Value: 84,
+    Label: "Caveira",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/skull.png" },
+    },
+  },
+  {
+    Value: 1,
+    Label: "Círculo",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/circle.png" },
+    },
+  },
+  {
+    Value: 304,
+    Label: "Estrela",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/star.png" },
+    },
+  },
+  {
+    Value: 66,
+    Label: "Interrogação",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/question.png" },
+    },
+  },
+  {
+    Value: 8,
+    Label: "Marcador",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/waypoint.png" },
+    },
+  },
+  {
+    Value: 361,
+    Label: "Posto",
+    Prepend: {
+      Component: markRaw(SelectImage),
+      Props: { src: "./images/blips/jerrycan.png" },
+    },
+  },
 ];
 
 const settings = useSettingsStore();
@@ -54,7 +151,9 @@ const percentage = computed(() =>
 
 const name = ref("");
 const color = ref(47);
-const selectedColor = computed(() => colors.find((c) => c.Value === color.value));
+const selectedColor = computed(() =>
+  colors.find((c) => c.Value === color.value),
+);
 const icon = ref(361);
 const selectedIcon = computed(() => icons.find((i) => i.Value === icon.value));
 
@@ -66,7 +165,12 @@ let originalColor = 47;
 let originalIcon = 361;
 
 const save = () => {
-  if (!settings.permissions.Update || !selectedColor.value || !selectedIcon.value) return;
+  if (
+    !settings.permissions.Update ||
+    !selectedColor.value ||
+    !selectedIcon.value
+  )
+    return;
   if (editing.value) {
     loadingConfirm.value = true;
     fetchNui("Update", {
@@ -168,37 +272,55 @@ onMounted(() => {
     </div>
     <div class="">
       <div class="mb-4 flex items-center gap-4">
-        <Chart class="size-5" :class="theme.grayscale ? 'text-white/30' : 'text-main'" />
+        <Chart
+          class="size-5"
+          :class="theme.grayscale ? 'text-white/30' : 'text-main'"
+        />
         <span class="font-semibold text-2xl">Estatísticas</span>
       </div>
       <div class="grid grid-cols-2 gap-4">
         <Card class="py-3 px-5">
-          <p class="font-semibold text-3xl truncate">{{ theme.currency }}{{ formatNumber(moneyEarned) }}</p>
+          <p class="font-semibold text-3xl truncate"
+            >{{ theme.currency }}{{ formatNumber(moneyEarned) }}</p
+          >
           <p class="text-white/50">Total de dinheiro ganho</p>
         </Card>
         <Card class="py-3 px-5">
-          <p class="font-semibold text-3xl truncate">{{ theme.currency }}{{ formatNumber(moneySpent) }}</p>
+          <p class="font-semibold text-3xl truncate"
+            >{{ theme.currency }}{{ formatNumber(moneySpent) }}</p
+          >
           <p class="text-white/50">Total de dinheiro gasto</p>
         </Card>
         <Card class="py-3 px-5">
-          <p class="font-semibold text-3xl truncate">{{ formatNumber(fuelImported) }}</p>
+          <p class="font-semibold text-3xl truncate">{{
+            formatNumber(fuelImported)
+          }}</p>
           <p class="text-white/50">Litros importados</p>
         </Card>
         <Card class="py-3 px-5">
-          <p class="font-semibold text-3xl truncate">{{ formatNumber(visits) }}</p>
+          <p class="font-semibold text-3xl truncate">{{
+            formatNumber(visits)
+          }}</p>
           <p class="text-white/50">Total de abastecimentos</p>
         </Card>
         <Card class="py-3 px-5 col-span-2">
           <div class="flex items-center gap-2">
-            <p class="text-4xl font-semibold">{{ formatPercent(percentage) }}%</p>
+            <p class="text-4xl font-semibold"
+              >{{ formatPercent(percentage) }}%</p
+            >
             <span
               v-if="percentage === 0"
               class="text-red-500 bg-red-500/20 rounded-md py-1 px-3 tracking-widest"
-              >Ficar sem estoque fará com que você perca seu posto de combustível!</span
+              >Ficar sem estoque fará com que você perca seu posto de
+              combustível!</span
             >
           </div>
-          <p class="text-white/50">Estoque de combustível (Max: {{ formatNumber(maxStock) }})</p>
-          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mt-2">
+          <p class="text-white/50"
+            >Estoque de combustível (Max: {{ formatNumber(maxStock) }})</p
+          >
+          <div
+            class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mt-2"
+          >
             <div
               class="h-full rounded-full"
               :class="theme.grayscale ? 'bg-white' : 'bg-main'"

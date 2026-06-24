@@ -23,7 +23,9 @@ const selectedIndex = ref(null);
 const selectedMode = ref(null);
 
 const selectedShipment = computed(() =>
-  typeof selectedIndex.value == "number" ? shipments.value[selectedIndex.value] : undefined,
+  typeof selectedIndex.value == "number"
+    ? shipments.value[selectedIndex.value]
+    : undefined,
 );
 
 const loadingConfirm = ref(false);
@@ -46,12 +48,23 @@ const isActive = (index, mode) =>
   active.value.Mode === mode;
 
 const startShipment = () => {
-  if (loadingConfirm.value || typeof selectedIndex.value != "number" || !selectedMode.value)
+  if (
+    loadingConfirm.value ||
+    typeof selectedIndex.value != "number" ||
+    !selectedMode.value
+  )
     return;
   loadingConfirm.value = true;
-  fetchNui("StartShipment", { Index: selectedIndex.value + 1, Mode: selectedMode.value })
+  fetchNui("StartShipment", {
+    Index: selectedIndex.value + 1,
+    Mode: selectedMode.value,
+  })
     .then((ok) => {
-      if (ok) active.value = { Index: selectedIndex.value + 1, Mode: selectedMode.value };
+      if (ok)
+        active.value = {
+          Index: selectedIndex.value + 1,
+          Mode: selectedMode.value,
+        };
     })
     .finally(() => openConfirm(false));
 };
@@ -66,7 +79,8 @@ const finishShipment = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Replenishment.View) return router.push({ name: "Home" });
+  if (!settings.permissions.Replenishment.View)
+    return router.push({ name: "Home" });
   fetchNui("Replenishment")
     .then((data) => {
       if (!data) return;
@@ -85,9 +99,14 @@ onMounted(() => {
       title="Reabastecimento"
       description="Gerencie o estoque de combustível, importando ou exportando cargas para manter o funcionamento do posto."
     />
-    <div class="flex-1 space-y-4 overflow-hidden overflow-y-auto scrollbar-hide">
+    <div
+      class="flex-1 space-y-4 overflow-hidden overflow-y-auto scrollbar-hide"
+    >
       <Loading v-if="loading" text="Buscando cargas disponíveis." />
-      <Empty v-else-if="shipments.length <= 0" text="Não há nenhuma carga disponível no momento." />
+      <Empty
+        v-else-if="shipments.length <= 0"
+        text="Não há nenhuma carga disponível no momento."
+      />
       <template v-else>
         <Card
           v-for="(shipment, i) in shipments"
@@ -112,7 +131,11 @@ onMounted(() => {
                   : 'bg-green-500/20 text-green-500 hover:bg-green-500 hover:text-white'
               "
               :disabled="!(!active || isActive(i, 'Import'))"
-              @click="isActive(i, 'Import') ? finishShipment() : openConfirm(true, 'Import', i)"
+              @click="
+                isActive(i, 'Import')
+                  ? finishShipment()
+                  : openConfirm(true, 'Import', i)
+              "
             >
               <template v-if="isActive(i, 'Import')">
                 <span class="text-xs">Finalizar</span>
@@ -120,7 +143,9 @@ onMounted(() => {
               </template>
               <template v-else>
                 <span class="text-xs">Importar</span>
-                <span>{{ theme.currency }}{{ formatNumber(shipment.Import) }}</span>
+                <span
+                  >{{ theme.currency }}{{ formatNumber(shipment.Import) }}</span
+                >
               </template>
             </button>
             <button
@@ -132,7 +157,11 @@ onMounted(() => {
                   : 'bg-amber-500/20 text-amber-500 hover:bg-amber-500 hover:text-white'
               "
               :disabled="!(!active || isActive(i, 'Export'))"
-              @click="isActive(i, 'Export') ? finishShipment() : openConfirm(true, 'Export', i)"
+              @click="
+                isActive(i, 'Export')
+                  ? finishShipment()
+                  : openConfirm(true, 'Export', i)
+              "
             >
               <template v-if="isActive(i, 'Export')">
                 <span class="text-xs">Finalizar</span>
@@ -140,7 +169,9 @@ onMounted(() => {
               </template>
               <template v-else>
                 <span class="text-xs">Exportar</span>
-                <span>{{ theme.currency }}{{ formatNumber(shipment.Export) }}</span>
+                <span
+                  >{{ theme.currency }}{{ formatNumber(shipment.Export) }}</span
+                >
               </template>
             </button>
           </div>
@@ -161,7 +192,12 @@ onMounted(() => {
         Você deseja {{ selectedMode == "Import" ? "importar" : "exportar" }}
         {{ selectedShipment.Amount }} litros por
         <span class="text-white font-semibold"
-          >{{ theme.currency }}{{ formatNumber(selectedShipment[selectedMode == "Import" ? "Import" : "Export"]) }}</span
+          >{{ theme.currency
+          }}{{
+            formatNumber(
+              selectedShipment[selectedMode == "Import" ? "Import" : "Export"],
+            )
+          }}</span
         >?
       </p>
     </Dialog>

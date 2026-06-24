@@ -89,22 +89,40 @@ onMounted(() => {
           <div
             class="relative rounded-xl ring-2 ring-white/5 w-full h-full flex flex-col overflow-hidden bg-default"
           >
-            <div class="absolute z-0 top-0 left-0 size-full pointer-events-none opacity-50">
+            <div
+              class="absolute z-0 top-0 left-0 size-full pointer-events-none opacity-50"
+            >
               <div
                 class="absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40"
-                :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+                :class="
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle'
+                "
               ></div>
               <div
                 class="absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20"
-                :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+                :class="
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle'
+                "
               ></div>
               <div
                 class="absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40"
-                :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+                :class="
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle'
+                "
               ></div>
               <div
                 class="absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20"
-                :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+                :class="
+                  theme.grayscale
+                    ? 'bg-shadow-circle-grayscale'
+                    : 'bg-shadow-circle'
+                "
               ></div>
             </div>
             <div class="flex-1 relative overflow-hidden">
@@ -131,11 +149,18 @@ onMounted(() => {
                 </div>
                 <div class="flex flex-col overflow-hidden">
                   <p class="text-sm text-white/50">Olá, seja bem-vindo(a)</p>
-                  <p class="font-semibold truncate">{{ settings.player.Name }}</p>
+                  <p class="font-semibold truncate">{{
+                    settings.player.Name
+                  }}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <MenuLink v-if="route.name == 'Jobs'" name="Jobs" title="Cargas" :icon="Jobs" />
+                <MenuLink
+                  v-if="route.name == 'Jobs'"
+                  name="Jobs"
+                  title="Cargas"
+                  :icon="Jobs"
+                />
                 <template v-else>
                   <MenuLink name="Home" title="Página Inicial" :icon="Home" />
                   <MenuLink
@@ -175,7 +200,12 @@ onMounted(() => {
                     :icon="Employees"
                   />
                 </template>
-                <MenuLink as="button" title="Sair" :icon="Logout" :on-click="settings.close" />
+                <MenuLink
+                  as="button"
+                  title="Sair"
+                  :icon="Logout"
+                  :on-click="settings.close"
+                />
               </div>
             </div>
             <Toast />

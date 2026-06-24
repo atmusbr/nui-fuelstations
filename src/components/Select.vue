@@ -1,5 +1,14 @@
 <script setup>
-import { ref, computed, watch, nextTick, inject, onMounted, onUnmounted, useTemplateRef } from "vue";
+import {
+  ref,
+  computed,
+  watch,
+  nextTick,
+  inject,
+  onMounted,
+  onUnmounted,
+  useTemplateRef,
+} from "vue";
 import { useWindowSize, useElementBounding } from "@vueuse/core";
 import { theme } from "@stores/theme";
 import Spinner from "@components/Spinner";
@@ -65,7 +74,9 @@ const filtered = computed(() =>
 );
 
 const sortedOptions = computed(() =>
-  (props.options ? filtered.value : internalOptions.value).slice().sort(props.sort),
+  (props.options ? filtered.value : internalOptions.value)
+    .slice()
+    .sort(props.sort),
 );
 
 const { width: windowWidth, height: windowHeight } = useWindowSize();
@@ -171,7 +182,10 @@ watch(open, async (value) => {
         }}
       </div>
       <div class="absolute inset-y-0 right-0 flex items-center">
-        <ChevronSelectorVertical class="size-4 text-white/50" aria-hidden="true" />
+        <ChevronSelectorVertical
+          class="size-4 text-white/50"
+          aria-hidden="true"
+        />
       </div>
     </div>
     <Transition name="fade-down" mode="out-in">
@@ -198,7 +212,9 @@ watch(open, async (value) => {
             <p>Buscando</p>
           </div>
           <div
-            v-else-if="search && (options ? filtered : internalOptions).length <= 0"
+            v-else-if="
+              search && (options ? filtered : internalOptions).length <= 0
+            "
             class="w-full h-24 flex items-center justify-center text-center text-white/50"
           >
             Nada encontrado
@@ -224,7 +240,11 @@ watch(open, async (value) => {
             >
               <component
                 :is="option.Prepend.Component"
-                v-if="option.Prepend && typeof option.Prepend === 'object' && option.Prepend.Component"
+                v-if="
+                  option.Prepend &&
+                  typeof option.Prepend === 'object' &&
+                  option.Prepend.Component
+                "
                 v-bind="option.Prepend.Props"
               />
               <div v-else-if="option.Prepend" v-html="option.Prepend"></div>

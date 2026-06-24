@@ -134,7 +134,8 @@ const confirmDestroy = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.OfferJobs.View) return router.push({ name: "Home" });
+  if (!settings.permissions.OfferJobs.View)
+    return router.push({ name: "Home" });
   fetchNui("OfferJobs")
     .then((data) => {
       if (data) jobs.value = data;
@@ -160,7 +161,10 @@ onMounted(() => {
     </PageTitle>
     <div class="flex-1 flex flex-col overflow-hidden">
       <Loading v-if="loading" text="Buscando ofertas empregos no sistema." />
-      <Empty v-else-if="jobs.length <= 0" text="Não há nenhuma oferta de emprego no momento." />
+      <Empty
+        v-else-if="jobs.length <= 0"
+        text="Não há nenhuma oferta de emprego no momento."
+      />
       <template v-else>
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-left w-[60%] min-w-[60%]">Nome</div>
@@ -168,17 +172,32 @@ onMounted(() => {
           <div class="p-3 text-center w-[14%] min-w-[14%]">Recompensa</div>
           <div class="p-3 text-center w-[12%] min-w-[12%]">Ações</div>
         </div>
-        <div class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <div
             v-for="job in sortedJobs"
             :key="job.Id"
             class="flex items-center w-full odd:bg-white/5 odd:rounded-md"
           >
-            <div class="p-3 text-left w-[60%] min-w-[60%] truncate">{{ job.Name }}</div>
-            <div class="p-3 text-center w-[14%] min-w-[14%] truncate">{{ formatNumber(job.Amount) }}</div>
-            <div class="p-3 text-center w-[14%] min-w-[14%] truncate">{{ theme.currency }}{{ formatNumber(job.Reward) }}</div>
-            <div class="p-3 text-center w-[12%] min-w-[12%] truncate flex items-center justify-center gap-1.5">
-              <template v-if="settings.permissions.OfferJobs.Edit || settings.permissions.OfferJobs.Destroy">
+            <div class="p-3 text-left w-[60%] min-w-[60%] truncate">{{
+              job.Name
+            }}</div>
+            <div class="p-3 text-center w-[14%] min-w-[14%] truncate">{{
+              formatNumber(job.Amount)
+            }}</div>
+            <div class="p-3 text-center w-[14%] min-w-[14%] truncate"
+              >{{ theme.currency }}{{ formatNumber(job.Reward) }}</div
+            >
+            <div
+              class="p-3 text-center w-[12%] min-w-[12%] truncate flex items-center justify-center gap-1.5"
+            >
+              <template
+                v-if="
+                  settings.permissions.OfferJobs.Edit ||
+                  settings.permissions.OfferJobs.Destroy
+                "
+              >
                 <ActionButton
                   v-if="settings.permissions.OfferJobs.Edit"
                   type="edit"
@@ -198,7 +217,9 @@ onMounted(() => {
     </div>
 
     <Dialog
-      :show="showForm && (formMode == 'create' || (formMode == 'edit' && editTarget))"
+      :show="
+        showForm && (formMode == 'create' || (formMode == 'edit' && editTarget))
+      "
       :title="formMode == 'edit' ? 'Editar emprego' : 'Novo emprego'"
       :icon="formMode == 'edit' ? Edit : Plus"
       confirm-text="Confirmar"
@@ -241,7 +262,8 @@ onMounted(() => {
     >
       <p v-if="editTarget" class="text-white/50 text-center">
         Você tem certeza que deseja remover o emprego
-        <span class="text-white font-semibold">{{ editTarget.Name }}</span> da lista de empregos oferecidos?
+        <span class="text-white font-semibold">{{ editTarget.Name }}</span> da
+        lista de empregos oferecidos?
       </p>
     </Dialog>
   </div>

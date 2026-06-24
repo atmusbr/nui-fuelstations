@@ -28,7 +28,10 @@ const labels = {
 
 const nextPrice = computed(() => {
   const resolve = (item) => {
-    if (item) return item.Level >= item.List.length ? null : item.List[item.Level]?.Price || 0;
+    if (item)
+      return item.Level >= item.List.length
+        ? null
+        : item.List[item.Level]?.Price || 0;
   };
   return {
     Stock: resolve(stock.value),
@@ -97,28 +100,48 @@ onMounted(() => {
           <div class="flex items-center gap-3">
             <div
               class="rounded-full ring-1 size-9 min-w-9 flex items-center justify-center font-semibold overflow-hidden"
-              :class="theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20'"
+              :class="
+                theme.grayscale
+                  ? 'bg-white/10 text-white ring-white/20'
+                  : 'bg-main/10 text-main ring-main/20'
+              "
             >
               {{ stock.Level }}
             </div>
             <h2 class="text-xl font-semibold">Capacidade de estoque</h2>
           </div>
-          <div class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide">
+          <div
+            class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide"
+          >
             <p class="text-white/50">
-              Aumente a capacidade do seu estoque para obter mais espaço para armazenar seus produtos. Seus produtos só serão vendidos quando alguém for ao seu posto de combustível ou quando você os exportar.
+              Aumente a capacidade do seu estoque para obter mais espaço para
+              armazenar seus produtos. Seus produtos só serão vendidos quando
+              alguém for ao seu posto de combustível ou quando você os exportar.
             </p>
             <ul class="text-white/50 list-disc list-inside pl-2">
               <li
                 v-for="(item, i) in stock.List"
                 :key="i"
-                :class="i < stock.Level ? 'line-through decoration-[0.125rem] opacity-50' : ''"
+                :class="
+                  i < stock.Level
+                    ? 'line-through decoration-[0.125rem] opacity-50'
+                    : ''
+                "
               >
                 Level {{ i + 1 }}:
-                <span class="text-white">+{{ item.Amount }} litro{{ item.Amount != 1 ? "s" : "" }}</span>
+                <span class="text-white"
+                  >+{{ item.Amount }} litro{{
+                    item.Amount != 1 ? "s" : ""
+                  }}</span
+                >
               </li>
             </ul>
           </div>
-          <Button v-if="nextPrice.Stock" class="mt-2" @click="openConfirm(true, 'Stock')">
+          <Button
+            v-if="nextPrice.Stock"
+            class="mt-2"
+            @click="openConfirm(true, 'Stock')"
+          >
             Melhorar por {{ theme.currency }}{{ formatNumber(nextPrice.Stock) }}
           </Button>
           <button
@@ -133,28 +156,45 @@ onMounted(() => {
           <div class="flex items-center gap-3">
             <div
               class="rounded-full ring-1 size-9 min-w-9 flex items-center justify-center font-semibold overflow-hidden"
-              :class="theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20'"
+              :class="
+                theme.grayscale
+                  ? 'bg-white/10 text-white ring-white/20'
+                  : 'bg-main/10 text-main ring-main/20'
+              "
             >
               {{ truck.Level }}
             </div>
             <h2 class="text-xl font-semibold">Capacidade do caminhão</h2>
           </div>
-          <div class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide">
+          <div
+            class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide"
+          >
             <p class="text-white/50">
-              Aumente a capacidade do seu caminhão para obter um caminhão melhor para transportar uma quantidade maior de produtos.
+              Aumente a capacidade do seu caminhão para obter um caminhão melhor
+              para transportar uma quantidade maior de produtos.
             </p>
             <ul class="text-white/50 list-disc list-inside pl-2">
               <li
                 v-for="(item, i) in truck.List"
                 :key="i"
-                :class="i < truck.Level ? 'line-through decoration-[0.125rem] opacity-50' : ''"
+                :class="
+                  i < truck.Level
+                    ? 'line-through decoration-[0.125rem] opacity-50'
+                    : ''
+                "
               >
                 Level {{ i + 1 }}:
-                <span class="text-white">+{{ item.Amount }}% de capacidade</span>
+                <span class="text-white"
+                  >+{{ item.Amount }}% de capacidade</span
+                >
               </li>
             </ul>
           </div>
-          <Button v-if="nextPrice.Truck" class="mt-2" @click="openConfirm(true, 'Truck')">
+          <Button
+            v-if="nextPrice.Truck"
+            class="mt-2"
+            @click="openConfirm(true, 'Truck')"
+          >
             Melhorar por {{ theme.currency }}{{ formatNumber(nextPrice.Truck) }}
           </Button>
           <button
@@ -169,29 +209,46 @@ onMounted(() => {
           <div class="flex items-center gap-3">
             <div
               class="rounded-full ring-1 size-9 min-w-9 flex items-center justify-center font-semibold overflow-hidden"
-              :class="theme.grayscale ? 'bg-white/10 text-white ring-white/20' : 'bg-main/10 text-main ring-main/20'"
+              :class="
+                theme.grayscale
+                  ? 'bg-white/10 text-white ring-white/20'
+                  : 'bg-main/10 text-main ring-main/20'
+              "
             >
               {{ relationship.Level }}
             </div>
             <h2 class="text-xl font-semibold">Relacionamento</h2>
           </div>
-          <div class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide">
+          <div
+            class="flex-1 overflow-hidden overflow-y-auto space-y-2 scrollbar-hide"
+          >
             <p class="text-white/50">
-              Quanto melhor for o seu relacionamento com os fornecedores, melhores serão os preços de compra. Você receberá o desconto ao iniciar um novo trabalho.
+              Quanto melhor for o seu relacionamento com os fornecedores,
+              melhores serão os preços de compra. Você receberá o desconto ao
+              iniciar um novo trabalho.
             </p>
             <ul class="text-white/50 list-disc list-inside pl-2">
               <li
                 v-for="(item, i) in relationship.List"
                 :key="i"
-                :class="i < relationship.Level ? 'line-through decoration-[0.125rem] opacity-50' : ''"
+                :class="
+                  i < relationship.Level
+                    ? 'line-through decoration-[0.125rem] opacity-50'
+                    : ''
+                "
               >
                 Level {{ i + 1 }}:
                 <span class="text-white">+{{ item.Amount }}% de desconto</span>
               </li>
             </ul>
           </div>
-          <Button v-if="nextPrice.Relationship" class="mt-2" @click="openConfirm(true, 'Relationship')">
-            Melhorar por {{ theme.currency }}{{ formatNumber(nextPrice.Relationship) }}
+          <Button
+            v-if="nextPrice.Relationship"
+            class="mt-2"
+            @click="openConfirm(true, 'Relationship')"
+          >
+            Melhorar por {{ theme.currency
+            }}{{ formatNumber(nextPrice.Relationship) }}
           </Button>
           <button
             v-else
@@ -214,9 +271,12 @@ onMounted(() => {
     >
       <p class="text-white/50 text-center">
         Você deseja melhorar {{ labels[mode] }} para o
-        <span class="text-white font-semibold">Nível {{ nextLevel[mode] }}</span>
+        <span class="text-white font-semibold"
+          >Nível {{ nextLevel[mode] }}</span
+        >
         pagando
-        <span class="text-white font-semibold">{{ theme.currency }}{{ formatNumber(nextPrice[mode] || 0) }}</span
+        <span class="text-white font-semibold"
+          >{{ theme.currency }}{{ formatNumber(nextPrice[mode] || 0) }}</span
         >?
       </p>
     </Dialog>

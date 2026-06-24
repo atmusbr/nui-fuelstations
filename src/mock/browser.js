@@ -40,37 +40,95 @@ if (import.meta.env.DEV && isBrowser()) {
   const PLAYER = { Passport: 100001, Name: "Felipe Medeiros" };
 
   const EMPLOYEES = [
-    { Passport: 100001, Name: "Felipe Medeiros", Hierarchy: 1, Status: "Online" },
-    { Passport: 100002, Name: "Carlos Silva",    Hierarchy: 2, Status: "Offline" },
-    { Passport: 100003, Name: "João Santos",     Hierarchy: 3, Status: "Online" },
-    { Passport: 100004, Name: "Maria Oliveira",  Hierarchy: 3, Status: "Offline" },
+    {
+      Passport: 100001,
+      Name: "Felipe Medeiros",
+      Hierarchy: 1,
+      Status: "Online",
+    },
+    { Passport: 100002, Name: "Carlos Silva", Hierarchy: 2, Status: "Offline" },
+    { Passport: 100003, Name: "João Santos", Hierarchy: 3, Status: "Online" },
+    {
+      Passport: 100004,
+      Name: "Maria Oliveira",
+      Hierarchy: 3,
+      Status: "Offline",
+    },
   ];
 
   const JOBS_LIST = [
-    { Id: 1, Name: "Motorista Júnior",  Amount: 500,  Reward: 5000  },
-    { Id: 2, Name: "Motorista Sênior",  Amount: 1200, Reward: 12000 },
-    { Id: 3, Name: "Abastecedor",       Amount: 200,  Reward: 2000  },
-    { Id: 4, Name: "Carregador",        Amount: 800,  Reward: 8000  },
+    { Id: 1, Name: "Motorista Júnior", Amount: 500, Reward: 5000 },
+    { Id: 2, Name: "Motorista Sênior", Amount: 1200, Reward: 12000 },
+    { Id: 3, Name: "Abastecedor", Amount: 200, Reward: 2000 },
+    { Id: 4, Name: "Carregador", Amount: 800, Reward: 8000 },
   ];
 
   const SHIPMENTS = [
-    { Name: "Combustível Básico",   Image: "fuel1", Amount: 500,  Import: 25000, Export: 20000 },
-    { Name: "Combustível Premium",  Image: "fuel2", Amount: 300,  Import: 18000, Export: 15000 },
-    { Name: "Diesel Especial",      Image: "fuel3", Amount: 1000, Import: 45000, Export: 38000 },
+    {
+      Name: "Combustível Básico",
+      Image: "fuel1",
+      Amount: 500,
+      Import: 25000,
+      Export: 20000,
+    },
+    {
+      Name: "Combustível Premium",
+      Image: "fuel2",
+      Amount: 300,
+      Import: 18000,
+      Export: 15000,
+    },
+    {
+      Name: "Diesel Especial",
+      Image: "fuel3",
+      Amount: 1000,
+      Import: 45000,
+      Export: 38000,
+    },
   ];
 
   // Mantém estado local mínimo para que ações reflitam na UI.
   const state = {
     balance: 245000,
     historical: [
-      { Type: "Deposit",  Player: PLAYER, Value: 50000, Date: 1718000000 },
+      { Type: "Deposit", Player: PLAYER, Value: 50000, Date: 1718000000 },
       { Type: "Withdraw", Player: PLAYER, Value: 15000, Date: 1717900000 },
-      { Type: "Transfer", Player: PLAYER, Value: 20000, Date: 1717800000,
-        To: { Passport: 100002, Name: "Carlos Silva" } },
-      { Type: "Fuel",    Player: { Passport: 100003, Name: "João Santos" }, Value: 350,  Date: 1717700000, Amount: 80 },
-      { Type: "Upgrade", Player: PLAYER, Value: 10000, Date: 1717600000, Upgrade: "Stock", Level: 1 },
-      { Type: "Import",  Player: PLAYER, Value: 25000, Date: 1717500000, Amount: 500 },
-      { Type: "Export",  Player: { Passport: 100002, Name: "Carlos Silva" }, Value: 18000, Date: 1717400000, Amount: 400 },
+      {
+        Type: "Transfer",
+        Player: PLAYER,
+        Value: 20000,
+        Date: 1717800000,
+        To: { Passport: 100002, Name: "Carlos Silva" },
+      },
+      {
+        Type: "Fuel",
+        Player: { Passport: 100003, Name: "João Santos" },
+        Value: 350,
+        Date: 1717700000,
+        Amount: 80,
+      },
+      {
+        Type: "Upgrade",
+        Player: PLAYER,
+        Value: 10000,
+        Date: 1717600000,
+        Upgrade: "Stock",
+        Level: 1,
+      },
+      {
+        Type: "Import",
+        Player: PLAYER,
+        Value: 25000,
+        Date: 1717500000,
+        Amount: 500,
+      },
+      {
+        Type: "Export",
+        Player: { Passport: 100002, Name: "Carlos Silva" },
+        Value: 18000,
+        Date: 1717400000,
+        Amount: 400,
+      },
     ],
     employees: JSON.parse(JSON.stringify(EMPLOYEES)),
     jobs: JSON.parse(JSON.stringify(JOBS_LIST)),
@@ -143,16 +201,16 @@ if (import.meta.env.DEV && isBrowser()) {
       Stock: {
         Level: state.stockLevel,
         List: [
-          { Amount: 500,  Price: 10000  },
-          { Amount: 1000, Price: 25000  },
-          { Amount: 2000, Price: 60000  },
+          { Amount: 500, Price: 10000 },
+          { Amount: 1000, Price: 25000 },
+          { Amount: 2000, Price: 60000 },
           { Amount: 5000, Price: 150000 },
         ],
       },
       Truck: {
         Level: state.truckLevel,
         List: [
-          { Amount: 10, Price: 8000  },
+          { Amount: 10, Price: 8000 },
           { Amount: 25, Price: 20000 },
           { Amount: 50, Price: 50000 },
         ],
@@ -160,7 +218,7 @@ if (import.meta.env.DEV && isBrowser()) {
       Relationship: {
         Level: state.relationshipLevel,
         List: [
-          { Amount: 5,  Price: 5000  },
+          { Amount: 5, Price: 5000 },
           { Amount: 10, Price: 12000 },
           { Amount: 20, Price: 30000 },
           { Amount: 35, Price: 75000 },
@@ -170,8 +228,8 @@ if (import.meta.env.DEV && isBrowser()) {
 
     BuyUpgrade: (body) => {
       console.log("[mock] BuyUpgrade", body);
-      if (body.Mode === "Stock")        state.stockLevel++;
-      else if (body.Mode === "Truck")   state.truckLevel++;
+      if (body.Mode === "Stock") state.stockLevel++;
+      else if (body.Mode === "Truck") state.truckLevel++;
       else if (body.Mode === "Relationship") state.relationshipLevel++;
       return true;
     },
@@ -250,7 +308,8 @@ if (import.meta.env.DEV && isBrowser()) {
       console.log("[mock] HierarchyEmployee", body);
       const emp = state.employees.find((e) => e.Passport == body.Passport);
       if (!emp) return false;
-      if (body.Mode === "Promote") emp.Hierarchy = Math.max(1, emp.Hierarchy - 1);
+      if (body.Mode === "Promote")
+        emp.Hierarchy = Math.max(1, emp.Hierarchy - 1);
       else if (body.Mode === "Demote") emp.Hierarchy++;
       return true;
     },
@@ -289,7 +348,11 @@ if (import.meta.env.DEV && isBrowser()) {
     UpdateJob: (body) => {
       const job = state.jobs.find((j) => j.Id == body.Id);
       if (!job) return false;
-      Object.assign(job, { Name: body.Name, Amount: body.Amount, Reward: body.Reward });
+      Object.assign(job, {
+        Name: body.Name,
+        Amount: body.Amount,
+        Reward: body.Reward,
+      });
       console.log("[mock] UpdateJob", body);
       return true;
     },
@@ -309,15 +372,18 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
-    const match = /^https?:\/\/(fuelstations|vrp|mugshot|nui-fallback)\/(.+)$/.exec(url);
+    const url = typeof input === "string" ? input : (input?.url ?? "");
+    const match =
+      /^https?:\/\/(fuelstations|vrp|mugshot|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
     const method = match[2];
     let body = {};
     try {
       if (init?.body) body = JSON.parse(init.body);
-    } catch { /* corpo não-JSON */ }
+    } catch {
+      /* corpo não-JSON */
+    }
 
     const handler = callbacks[method];
     const data = handler ? await handler(body) : {};
@@ -377,10 +443,25 @@ if (import.meta.env.DEV && isBrowser()) {
           Update: false,
           Stock: { View: true, Edit: false },
           Replenishment: { View: false, Import: false, Export: false },
-          OfferJobs: { View: false, Create: false, Edit: false, Destroy: false },
-          Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
+          OfferJobs: {
+            View: false,
+            Create: false,
+            Edit: false,
+            Destroy: false,
+          },
+          Bank: {
+            View: false,
+            Deposit: false,
+            Withdraw: false,
+            Transfer: false,
+          },
           Upgrades: false,
-          Employees: { View: false, Create: false, Edit: false, Dismiss: false },
+          Employees: {
+            View: false,
+            Create: false,
+            Edit: false,
+            Dismiss: false,
+          },
         },
         Hierarchy: ["Dono", "Gerente", "Funcionário"],
       }),

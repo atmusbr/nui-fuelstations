@@ -44,7 +44,10 @@ watch([scrubbing, elementX], () => {
     :class="{ 'cursor-pointer': !disabled }"
     @mousedown="scrubbing = true"
   >
-    <div class="relative h-full w-full" :class="theme.grayscale ? 'bg-white/10' : 'bg-main/10'">
+    <div
+      class="relative h-full w-full"
+      :class="theme.grayscale ? 'bg-white/10' : 'bg-main/10'"
+    >
       <div
         class="h-full"
         :class="theme.grayscale ? 'bg-white' : 'bg-main'"

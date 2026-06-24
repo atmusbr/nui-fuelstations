@@ -107,7 +107,10 @@ const confirmDeposit = () => {
       if (ok) {
         historical.value.push({
           Type: "Deposit",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(depositValue.value),
           Date: Math.floor(Date.now() / 1000),
         });
@@ -138,14 +141,21 @@ const confirmWithdraw = () => {
   )
     return;
   if (parseInt(withdrawValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   loadingWithdraw.value = true;
   fetchNui("WithdrawBank", { Value: parseInt(withdrawValue.value) })
     .then((ok) => {
       if (ok) {
         historical.value.push({
           Type: "Withdraw",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(withdrawValue.value),
           Date: Math.floor(Date.now() / 1000),
         });
@@ -181,7 +191,11 @@ const confirmTransfer = () => {
   )
     return;
   if (parseInt(transferValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   loadingTransfer.value = true;
   fetchNui("TransferBank", {
     Passport: parseInt(transferPassport.value),
@@ -191,7 +205,10 @@ const confirmTransfer = () => {
       if (to) {
         historical.value.push({
           Type: "Transfer",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           To: to,
           Value: parseInt(transferValue.value),
           Date: Math.floor(Date.now() / 1000),
@@ -232,15 +249,30 @@ onMounted(() => {
           </h2>
         </div>
         <div class="flex items-center gap-2">
-          <ButtonNew text="Depósito" :icon="Deposit" @click="openDeposit(true)" />
-          <ButtonNew text="Saque" :icon="Withdraw" @click="openWithdraw(true)" />
-          <ButtonNew text="Transferência" :icon="Transfer" @click="openTransfer(true)" />
+          <ButtonNew
+            text="Depósito"
+            :icon="Deposit"
+            @click="openDeposit(true)"
+          />
+          <ButtonNew
+            text="Saque"
+            :icon="Withdraw"
+            @click="openWithdraw(true)"
+          />
+          <ButtonNew
+            text="Transferência"
+            :icon="Transfer"
+            @click="openTransfer(true)"
+          />
         </div>
       </Card>
       <Card class="flex-1 py-4 px-6 flex flex-col gap-2 overflow-hidden">
         <h2 class="text-xl font-semibold">Histórico</h2>
         <Loading v-if="loading" text="Buscando histórico no sistema." />
-        <Empty v-else-if="historical.length <= 0" text="Não há nenhum histórico de transação." />
+        <Empty
+          v-else-if="historical.length <= 0"
+          text="Não há nenhum histórico de transação."
+        />
         <div v-else class="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
           <div
             v-for="(historic, i) in sortedHistorical"
@@ -260,27 +292,44 @@ onMounted(() => {
               </div>
               <div>
                 <p class="text-white/80 text-sm">
-                  <span class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mr-1"
+                  <span
+                    class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mr-1"
                     >#{{ historic.Player.Passport }}</span
                   >{{ historic.Player.Name }}
-                  <span class="text-white/50">{{ typeHistorical(historic.Type, "text") }}</span>
+                  <span class="text-white/50">{{
+                    typeHistorical(historic.Type, "text")
+                  }}</span>
                   <span v-if="historic.Type == 'Transfer'">
-                    <span class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mx-1"
+                    <span
+                      class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mx-1"
                       >#{{ historic.To.Passport }}</span
                     >{{ historic.To.Name }}
                   </span>
-                  <span v-if="historic.Type == 'Import' || historic.Type == 'Export'"
-                    >{{ formatNumber(historic.Amount) }} litro{{ historic.Amount != 1 ? "s" : "" }} de combustível</span
+                  <span
+                    v-if="
+                      historic.Type == 'Import' || historic.Type == 'Export'
+                    "
+                    >{{ formatNumber(historic.Amount) }} litro{{
+                      historic.Amount != 1 ? "s" : ""
+                    }}
+                    de combustível</span
                   >
                   <span v-if="historic.Type == 'Upgrade'"
-                    >{{ historic.Upgrade }} para o nível {{ historic.Level }}</span
+                    >{{ historic.Upgrade }} para o nível
+                    {{ historic.Level }}</span
                   >
                 </p>
-                <p class="text-white/30 text-xs">{{ formattedDate(historic.Date) }}</p>
+                <p class="text-white/30 text-xs">{{
+                  formattedDate(historic.Date)
+                }}</p>
               </div>
             </div>
             <p class="whitespace-nowrap">
-              {{ ["Deposit", "Fuel", "Export"].includes(historic.Type) ? "+" : "-" }}
+              {{
+                ["Deposit", "Fuel", "Export"].includes(historic.Type)
+                  ? "+"
+                  : "-"
+              }}
               {{ theme.currency }}{{ formatNumber(historic.Value) }}
             </p>
           </div>

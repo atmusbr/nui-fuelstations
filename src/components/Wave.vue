@@ -19,7 +19,9 @@ const clamped = computed(() => Math.min(100, Math.max(0, props.percentage)));
     <div
       class="relative"
       :class="theme.grayscale ? 'bg-neutral-100' : 'bg-main'"
-      :style="{ height: clamped == 100 ? `${clamped}%` : `calc(${clamped}% - 1.5rem)` }"
+      :style="{
+        height: clamped == 100 ? `${clamped}%` : `calc(${clamped}% - 1.5rem)`,
+      }"
     >
       <svg
         v-if="clamped > 0 && clamped < 100"
@@ -37,10 +39,30 @@ const clamped = computed(() => Math.min(100, Math.max(0, props.percentage)));
           />
         </defs>
         <g class="parallax">
-          <use :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'" xlink:href="#gentle-wave" x="48" y="0" />
-          <use :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'" xlink:href="#gentle-wave" x="48" y="3" />
-          <use :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'" xlink:href="#gentle-wave" x="48" y="5" />
-          <use :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'" xlink:href="#gentle-wave" x="48" y="7" />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'"
+            xlink:href="#gentle-wave"
+            x="48"
+            y="0"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'"
+            xlink:href="#gentle-wave"
+            x="48"
+            y="3"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'"
+            xlink:href="#gentle-wave"
+            x="48"
+            y="5"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'"
+            xlink:href="#gentle-wave"
+            x="48"
+            y="7"
+          />
         </g>
       </svg>
     </div>
@@ -49,36 +71,36 @@ const clamped = computed(() => Math.min(100, Math.max(0, props.percentage)));
 
 <style scoped>
 .waves {
-    position: relative;
-    width: 100%;
-    height: 2rem;
-    margin-bottom: -0.4375rem;
+  position: relative;
+  width: 100%;
+  height: 2rem;
+  margin-bottom: -0.4375rem;
 }
 .parallax > use {
-    animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
 }
 .parallax > use:nth-child(1) {
-    animation-delay: -2s;
-    animation-duration: 2.45s;
+  animation-delay: -2s;
+  animation-duration: 2.45s;
 }
 .parallax > use:nth-child(2) {
-    animation-delay: -3s;
-    animation-duration: 3.5s;
+  animation-delay: -3s;
+  animation-duration: 3.5s;
 }
 .parallax > use:nth-child(3) {
-    animation-delay: -4s;
-    animation-duration: 4.55s;
+  animation-delay: -4s;
+  animation-duration: 4.55s;
 }
 .parallax > use:nth-child(4) {
-    animation-delay: -5s;
-    animation-duration: 7s;
+  animation-delay: -5s;
+  animation-duration: 7s;
 }
 @keyframes move-forever {
-    0% {
-        transform: translate3d(-90px, 0, 0);
-    }
-    100% {
-        transform: translate3d(85px, 0, 0);
-    }
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
 }
 </style>
