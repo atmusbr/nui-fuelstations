@@ -83,7 +83,7 @@ const icons = [
     Label: "Caixa",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/box.png" },
+      Props: { src: "./images/blips/box.webp" },
     },
   },
   {
@@ -91,7 +91,7 @@ const icons = [
     Label: "Caveira",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/skull.png" },
+      Props: { src: "./images/blips/skull.webp" },
     },
   },
   {
@@ -99,7 +99,7 @@ const icons = [
     Label: "Círculo",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/circle.png" },
+      Props: { src: "./images/blips/circle.webp" },
     },
   },
   {
@@ -107,7 +107,7 @@ const icons = [
     Label: "Estrela",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/star.png" },
+      Props: { src: "./images/blips/star.webp" },
     },
   },
   {
@@ -115,7 +115,7 @@ const icons = [
     Label: "Interrogação",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/question.png" },
+      Props: { src: "./images/blips/question.webp" },
     },
   },
   {
@@ -123,7 +123,7 @@ const icons = [
     Label: "Marcador",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/waypoint.png" },
+      Props: { src: "./images/blips/waypoint.webp" },
     },
   },
   {
@@ -131,7 +131,7 @@ const icons = [
     Label: "Posto",
     Prepend: {
       Component: markRaw(SelectImage),
-      Props: { src: "./images/blips/jerrycan.png" },
+      Props: { src: "./images/blips/jerrycan.webp" },
     },
   },
 ];

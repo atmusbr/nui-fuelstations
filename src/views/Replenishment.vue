@@ -115,7 +115,7 @@ onMounted(() => {
         >
           <div class="flex-1 flex items-center gap-4">
             <img
-              :src="`./images/replenishment/${shipment.Image}.png`"
+              :src="`./images/replenishment/${shipment.Image}.webp`"
               class="size-14 object-contain object-center"
             />
             <p class="text-xl">{{ shipment.Name }}</p>
