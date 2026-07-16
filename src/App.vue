@@ -40,8 +40,10 @@ useNuiEvent("Open", (data) => {
 useNuiEvent("Jobs", (data) => {
   router.push({ name: "Jobs" });
   settings.player.Name = data.Name;
-  settings.player.Avatar = data.Avatar;
   settings.display = true;
+  fetchNui("Avatar", undefined, "mugshot").then((avatar) => {
+    if (avatar) settings.player.Avatar = avatar;
+  });
 });
 
 useNuiEvent("Notify", (data) => {
