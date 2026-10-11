@@ -309,6 +309,7 @@ onMounted(() => {
                     v-if="
                       historic.Type == 'Import' || historic.Type == 'Export'
                     "
+                    class="ml-1"
                     >{{ formatNumber(historic.Amount) }} litro{{
                       historic.Amount != 1 ? "s" : ""
                     }}

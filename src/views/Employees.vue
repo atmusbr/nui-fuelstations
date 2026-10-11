@@ -7,6 +7,7 @@ import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
 import PageTitle from "@components/PageTitle";
 import Card from "@components/Card";
+import Container from "@components/Container";
 import Loading from "@components/Loading";
 import Empty from "@components/Empty";
 import ButtonNew from "@components/ButtonNew";
@@ -19,6 +20,9 @@ import ArrowUp from "@icons/ArrowUp";
 import ArrowDown from "@icons/ArrowDown";
 import X from "@icons/X";
 import Plus from "@icons/Plus";
+import Search from "@icons/Search";
+import ChevronDown from "@icons/ChevronDown";
+import Dropdown from "@components/Dropdown";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -30,15 +34,30 @@ const targetPassport = ref(0);
 const employees = ref([]);
 const invitePassport = ref("");
 const inviteInputRef = ref(null);
+const search = ref("");
+const filterHierarchy = ref(null);
 
 const target = computed(() =>
   employees.value.find((e) => e.Passport == targetPassport.value),
 );
 
-const sortedEmployees = computed(() =>
-  [...employees.value].sort(
-    (a, b) => a.Hierarchy - b.Hierarchy || a.Passport - b.Passport,
-  ),
+const filteredEmployees = computed(() =>
+  employees.value
+    .filter((employee) => {
+      const query = search.value.toLowerCase();
+      const matchesSearch =
+        !search.value ||
+        employee.Name.toLowerCase().includes(query) ||
+        employee.Passport.toString().includes(search.value);
+      const matchesHierarchy =
+        !filterHierarchy.value ||
+        settings.hierarchy[employee.Hierarchy - 1] === filterHierarchy.value;
+
+      return matchesSearch && matchesHierarchy;
+    })
+    .sort(
+      (a, b) => a.Hierarchy - b.Hierarchy || a.Passport - b.Passport,
+    ),
 );
 
 const canDemote = (passport, hierarchy) =>
@@ -163,6 +182,92 @@ onMounted(() => {
         text="Nenhum funcionário encontrado."
       />
       <template v-else>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="relative flex-1">
+            <Search
+              class="absolute top-1/2 right-4 -translate-y-1/2 size-4 text-white/50 pointer-events-none"
+            />
+            <input
+              type="text"
+              :class="[
+                'relative z-10 w-full bg-white/[0.025] ring-1 ring-white/5 rounded-md py-2 pl-4 pr-12 transition',
+                theme.grayscale ? 'focus:ring-white' : 'focus:ring-main',
+              ]"
+              placeholder="Pesquisar por nome ou passaporte..."
+              v-model="search"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <p class="text-white/50 text-sm whitespace-nowrap">
+              Filtrar cargos:
+            </p>
+            <Dropdown>
+              <template #trigger="{ isOpen }">
+                <Container
+                  :class="[
+                    'w-52 flex items-center transition py-2 px-4',
+                    isOpen
+                      ? theme.grayscale
+                        ? '!ring-white'
+                        : '!ring-main'
+                      : '',
+                  ]"
+                >
+                  <p class="flex-1 truncate">{{ filterHierarchy || "Todos" }}</p>
+                  <ChevronDown class="text-white/50 size-4 min-w-4" />
+                </Container>
+              </template>
+              <template #content="{ close }">
+                <div
+                  class="bg-from ring-1 p-2 ring-white/5 after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-white/[0.025] after:z-0 space-y-0.5 rounded-lg mt-1 max-h-64 overflow-hidden overflow-y-auto scrollbar-hide"
+                >
+                  <button
+                    :class="[
+                      'relative z-10 w-full text-left rounded py-1.5 px-3 cursor-pointer ring-1 transition',
+                      filterHierarchy
+                        ? theme.grayscale
+                          ? 'text-white/50 ring-transparent hover:bg-white/10 hover:ring-white/50 hover:text-white'
+                          : 'text-white/50 ring-transparent hover:bg-main/10 hover:ring-main/50 hover:text-white'
+                        : theme.grayscale
+                          ? 'bg-white text-from ring-white'
+                          : 'bg-main text-mainText ring-main',
+                    ]"
+                    @click="
+                      () => {
+                        close();
+                        filterHierarchy = null;
+                      }
+                    "
+                  >
+                    Todos
+                  </button>
+                  <button
+                    v-for="(hierarchy, index) in settings.hierarchy"
+                    :key="`hierarchy-${index}`"
+                    :class="[
+                      'relative z-10 w-full text-left rounded py-1.5 px-3 cursor-pointer ring-1 truncate transition',
+                      filterHierarchy === hierarchy
+                        ? theme.grayscale
+                          ? 'bg-white text-from ring-white'
+                          : 'bg-main text-mainText ring-main'
+                        : theme.grayscale
+                          ? 'text-white/50 ring-transparent hover:bg-white/10 hover:ring-white/50 hover:text-white'
+                          : 'text-white/50 ring-transparent hover:bg-main/10 hover:ring-main/50 hover:text-white',
+                    ]"
+                    @click="
+                      () => {
+                        close();
+                        filterHierarchy = hierarchy;
+                      }
+                    "
+                  >
+                    {{ hierarchy }}
+                  </button>
+                </div>
+              </template>
+            </Dropdown>
+          </div>
+        </div>
         <div class="flex items-center w-full text-white/50">
           <div class="p-3 text-center w-[12%] min-w-[12%]">Passaporte</div>
           <div class="p-3 text-left flex-1">Nome</div>
@@ -170,11 +275,16 @@ onMounted(() => {
           <div class="p-3 text-center w-[20%] min-w-[20%]">Atividade</div>
           <div class="p-3 text-center w-[14%] min-w-[14%]">Ações</div>
         </div>
+        <Empty
+          v-if="filteredEmployees.length <= 0"
+          text="Nenhum funcionário encontrado."
+        />
         <div
+          v-else
           class="flex-1 flex flex-col gap-1 overflow-hidden overflow-y-auto scrollbar-hide"
         >
           <div
-            v-for="(employee, i) in sortedEmployees"
+            v-for="(employee, i) in filteredEmployees"
             :key="i"
             class="flex items-center w-full odd:bg-white/5 odd:rounded-md"
           >
