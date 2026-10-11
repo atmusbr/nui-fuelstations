@@ -16,12 +16,14 @@ export default {
         ],
       },
       colors: {
-        main: "rgb(var(--main) / <alpha-value>)",
-        mainText: "rgb(var(--mainText) / <alpha-value>)",
-        mainHover: "rgb(var(--mainHover) / <alpha-value>)",
-        from: "rgb(var(--from) / <alpha-value>)",
-        to: "rgb(var(--to) / <alpha-value>)",
+        main: "rgb(var(--main))",
+        mainText: "rgb(var(--mainText))",
+        mainHover: "rgb(var(--mainHover))",
+        from: "rgb(var(--from))",
+        to: "rgb(var(--to))",
       },
+      borderWidth: { DEFAULT: "0.0625rem" },
+      ringWidth: { 1: "0.0625rem", 2: "0.125rem" },
       backgroundImage: {
         default:
           "linear-gradient(to bottom right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / var(--tw-bg-opacity, 0.9)))",
