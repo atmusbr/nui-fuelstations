@@ -66,21 +66,21 @@ if (import.meta.env.DEV && isBrowser()) {
   const SHIPMENTS = [
     {
       Name: "Combustível Básico",
-      Image: "fuel1",
+      Image: "small",
       Amount: 500,
       Import: 25000,
       Export: 20000,
     },
     {
       Name: "Combustível Premium",
-      Image: "fuel2",
+      Image: "medium",
       Amount: 300,
       Import: 18000,
       Export: 15000,
     },
     {
       Name: "Diesel Especial",
-      Image: "fuel3",
+      Image: "large",
       Amount: 1000,
       Import: 45000,
       Export: 38000,
@@ -147,6 +147,41 @@ if (import.meta.env.DEV && isBrowser()) {
 
     // mugshot
     Avatar: () => "https://i.pravatar.cc/150?u=mock",
+
+    Permissions: () => ({
+      "1": {
+        Update: true,
+        Stock: { View: true, Edit: true },
+        Replenishment: { View: true, Import: true, Export: true },
+        OfferJobs: { View: true, Create: true, Edit: true, Destroy: true },
+        Bank: { View: true, Deposit: true, Withdraw: true, Transfer: true },
+        Upgrades: true,
+        Employees: { View: true, Create: true, Edit: true, Dismiss: true },
+      },
+      "2": {
+        Update: false,
+        Stock: { View: true, Edit: false },
+        Replenishment: { View: true, Import: true, Export: false },
+        OfferJobs: { View: true, Create: false, Edit: false, Destroy: false },
+        Bank: { View: true, Deposit: true, Withdraw: false, Transfer: false },
+        Upgrades: false,
+        Employees: { View: true, Create: false, Edit: false, Dismiss: false },
+      },
+      "3": {
+        Update: false,
+        Stock: { View: true, Edit: false },
+        Replenishment: { View: false, Import: false, Export: false },
+        OfferJobs: { View: false, Create: false, Edit: false, Destroy: false },
+        Bank: { View: false, Deposit: false, Withdraw: false, Transfer: false },
+        Upgrades: false,
+        Employees: { View: false, Create: false, Edit: false, Dismiss: false },
+      },
+    }),
+
+    SavePermissions: (body) => {
+      console.log("[mock] SavePermissions", body);
+      return true;
+    },
 
     // ── fuelstations ─────────────────────────────────────────────────────────
     Home: () => ({

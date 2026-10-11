@@ -11,10 +11,12 @@ import {
 } from "vue";
 import { useWindowSize, useElementBounding } from "@vueuse/core";
 import { theme } from "@stores/theme";
+import Container from "./Container.vue";
 import Spinner from "@components/Spinner";
-import ChevronSelectorVertical from "@icons/ChevronSelectorVertical";
+import ChevronDown from "@icons/ChevronDown";
 
 const props = defineProps({
+  label: {},
   disabled: { type: Boolean, default: false },
   options: { type: Array, default: () => [] },
   placeholder: { type: String, default: "Selecione uma opção" },
@@ -100,6 +102,8 @@ const toggleDropdown = async (event) => {
     event.currentTarget instanceof HTMLElement &&
     event.currentTarget.id != "remove-item"
   ) {
+    event.preventDefault();
+    event.stopPropagation();
     open.value = !open.value;
     if (open.value) {
       await nextTick();
@@ -163,13 +167,16 @@ watch(open, async (value) => {
 
 <template>
   <div ref="selectRef" class="w-full relative">
-    <div
-      class="relative z-0 w-full flex items-center"
-      :class="[disabled ? '' : 'cursor-pointer']"
+    <Container
+      :class="[
+        'relative z-0 w-full pl-5 pt-7 pb-3 transition',
+        [open ? (theme.grayscale ? '!ring-white' : '!ring-main') : '', { 'cursor-pointer': !disabled }],
+      ]"
       @click="toggleDropdown"
     >
+      <label class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none">{{ label }}</label>
       <div
-        class="w-full pr-6 truncate"
+        class="w-full pr-10 rounded truncate"
         :class="{
           'text-white/50':
             !selected || Array.isArray(selected) || !selected.Label,
@@ -181,13 +188,10 @@ watch(open, async (value) => {
             : placeholder
         }}
       </div>
-      <div class="absolute inset-y-0 right-0 flex items-center">
-        <ChevronSelectorVertical
-          class="size-4 text-white/50"
-          aria-hidden="true"
-        />
+      <div class="absolute inset-y-0 right-0 flex items-center pr-5">
+        <ChevronDown class="size-4 text-white/50" aria-hidden="true" />
       </div>
-    </div>
+    </Container>
     <Transition name="fade-down" mode="out-in">
       <Teleport v-if="open" to="body">
         <div
@@ -226,7 +230,7 @@ watch(open, async (value) => {
             <div
               v-for="(option, i) in sortedOptions"
               :key="i"
-              class="relative z-10 rounded-md py-1.5 px-3 cursor-pointer ring-1 transition overflow-hidden flex items-center gap-2"
+              class="relative z-10 rounded py-1.5 px-3 cursor-pointer ring-1 transition truncate"
               :class="
                 isSelected(option)
                   ? theme.grayscale
@@ -238,17 +242,7 @@ watch(open, async (value) => {
               "
               @click="selectOption(option)"
             >
-              <component
-                :is="option.Prepend.Component"
-                v-if="
-                  option.Prepend &&
-                  typeof option.Prepend === 'object' &&
-                  option.Prepend.Component
-                "
-                v-bind="option.Prepend.Props"
-              />
-              <div v-else-if="option.Prepend" v-html="option.Prepend"></div>
-              <span class="flex-1 truncate">{{ option.Label }}</span>
+              {{ option.Label }}
             </div>
           </div>
         </div>

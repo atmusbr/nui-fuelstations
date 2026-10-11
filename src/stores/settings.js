@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import fetchNui from "@utils/fetchNui";
 
 export const useSettingsStore = defineStore("settings", () => {
@@ -21,11 +21,25 @@ export const useSettingsStore = defineStore("settings", () => {
     Upgrades: false,
     Employees: { View: false, Create: false, Edit: false, Dismiss: false },
   });
+  const hierarchyOptions = computed(() =>
+    hierarchy.value.map((label, index) => ({
+      Label: label,
+      Value: (index + 1).toString(),
+    })),
+  );
 
   const close = () => {
     fetchNui("Close");
     display.value = false;
   };
 
-  return { display, maxGroup, hierarchy, player, permissions, close };
+  return {
+    display,
+    maxGroup,
+    hierarchy,
+    hierarchyOptions,
+    player,
+    permissions,
+    close,
+  };
 });

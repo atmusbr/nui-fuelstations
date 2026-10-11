@@ -17,6 +17,7 @@ import Jobs from "@icons/Jobs";
 import Bank from "@icons/Bank";
 import Upgrades from "@icons/Upgrades";
 import Employees from "@icons/Employees";
+import Permissions from "@icons/Permissions";
 import Logout from "@icons/Logout";
 
 const route = useRoute();
@@ -88,19 +89,21 @@ onMounted(() => {
         <aside class="relative z-10 flex w-64 min-w-64 flex-col gap-4">
           <div class="flex items-center gap-4 px-1"><div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-main/15 text-main ring-1 ring-main/30"><Home class="size-6" /></div><div class="min-w-0"><p class="truncate text-lg font-bold text-white">POSTO</p><p class="truncate text-xs font-semibold uppercase text-white/35">GESTÃO DE ABASTECIMENTO</p></div></div>
           <nav class="flex-1 space-y-1.5 overflow-y-auto scrollbar-hide">
-            <p class="px-3 pt-2 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Operação</p>
+            <p class="px-3 pt-2 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Visão geral</p>
             <MenuLink v-if="route.name == 'Jobs'" show-label name="Jobs" title="Cargas" :icon="Jobs" />
             <template v-else>
               <MenuLink show-label name="Home" title="Página Inicial" :icon="Home" />
               <MenuLink v-if="settings.permissions.Stock.View" show-label name="Stock" title="Estoque" :icon="Stock" />
               <MenuLink v-if="settings.permissions.Replenishment.View" show-label name="Replenishment" title="Reabastecimento" :icon="Replenishment" />
               <MenuLink v-if="settings.permissions.OfferJobs.View" show-label name="OfferJobs" title="Oferecer Empregos" :icon="Jobs" />
+              <p class="px-3 pt-4 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Organização</p>
               <MenuLink v-if="settings.permissions.Bank.View" show-label name="Bank" title="Banco" :icon="Bank" />
               <MenuLink v-if="settings.permissions.Upgrades" show-label name="Upgrades" title="Melhorias" :icon="Upgrades" />
               <MenuLink v-if="settings.permissions.Employees.View" show-label name="Employees" title="Funcionários" :icon="Employees" />
+              <MenuLink v-if="settings.player.Level === 1" show-label name="Permissions" title="Permissões" :icon="Permissions" />
             </template>
           </nav>
-          <div class="flex items-center gap-3 border-t border-white/10 pt-4"><div class="size-11 shrink-0"><img :src="settings.player.Avatar ?? 'images/user.svg'" class="size-full rounded-full object-contain" @error="avatarError" /></div><div class="min-w-0 flex-1 overflow-hidden"><p class="truncate text-xs text-white/45">Olá, seja bem-vindo(a)</p><p class="truncate text-sm font-semibold text-white">{{ settings.player.Name }}</p></div><MenuLink as="button" title="Sair" :icon="Logout" :on-click="settings.close" /></div>
+          <div class="flex items-center gap-3 border-t border-white/10 pt-4"><div class="size-11 shrink-0"><img :src="settings.player.Avatar ?? 'images/user.svg'" class="size-full rounded-full object-contain" @error="avatarError" /></div><div class="min-w-0 flex-1 overflow-hidden"><p class="truncate text-xs text-white/45">Olá, seja bem-vindo(a)</p><p class="truncate text-sm font-semibold text-white">{{ settings.player.Name }}</p></div><MenuLink as="button" title="Sair" :icon="Logout" :onClick="settings.close" /></div>
         </aside>
         <main class="relative z-10 min-w-0 flex-1 overflow-hidden"><router-view v-slot="{ Component }"><Transition name="fade"><component :is="Component" class="absolute inset-0 flex h-full w-full flex-col items-stretch gap-10 overflow-y-auto p-0 scrollbar-hide" /></Transition></router-view></main>
         <Toast />
