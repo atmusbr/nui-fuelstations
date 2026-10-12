@@ -74,7 +74,7 @@ const confirmForm = () => {
   if (formMode.value == "edit") {
     if (!editId.value) return;
     fetchNui("UpdateJob", {
-      Id: editId.value + 1,
+      Id: editId.value,
       Name: nameField.value,
       Amount: amount.value,
       Reward: reward.value,

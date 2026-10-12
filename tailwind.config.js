@@ -1,8 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
+  safelist: ["table"],
   theme: {
     extend: {
+      fontSize: {
+        "2xs": "0.625rem",
+      },
       fontFamily: {
         sans: [
           "Manrope",
@@ -31,6 +35,8 @@ export default {
           "radial-gradient(circle, rgb(var(--main)), rgb(var(--main) / 0) 75%)",
         "shadow-circle-grayscale":
           "radial-gradient(circle, rgb(200 200 200), rgb(200 200 200 / 0) 75%)",
+        sensors:
+          "radial-gradient(farthest-corner at 20% 20%, #6074bf 0, transparent 40%), radial-gradient(farthest-corner at 80% 80%, #513785 0, #24555e 20%, transparent 50%)",
       },
       boxShadow: {
         tablet:

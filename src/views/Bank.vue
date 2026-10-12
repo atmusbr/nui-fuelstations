@@ -78,6 +78,12 @@ const typeHistorical = (type, mode) => {
       if (mode == "classText") return "text-green-500";
       if (mode == "text") return "exportou";
       break;
+    case "Job":
+      if (mode == "icon") return Replenishment;
+      if (mode == "classBg") return "bg-red-500/20";
+      if (mode == "classText") return "text-red-500";
+      if (mode == "text") return "concluiu uma entrega de";
+      break;
   }
 };
 
@@ -307,7 +313,9 @@ onMounted(() => {
                   </span>
                   <span
                     v-if="
-                      historic.Type == 'Import' || historic.Type == 'Export'
+                      historic.Type == 'Import' ||
+                      historic.Type == 'Export' ||
+                      historic.Type == 'Job'
                     "
                     class="ml-1"
                     >{{ formatNumber(historic.Amount) }} litro{{

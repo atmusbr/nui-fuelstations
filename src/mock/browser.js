@@ -57,10 +57,22 @@ if (import.meta.env.DEV && isBrowser()) {
   ];
 
   const JOBS_LIST = [
-    { Id: 1, Name: "Motorista Júnior", Amount: 500, Reward: 5000 },
-    { Id: 2, Name: "Motorista Sênior", Amount: 1200, Reward: 12000 },
-    { Id: 3, Name: "Abastecedor", Amount: 200, Reward: 2000 },
-    { Id: 4, Name: "Carregador", Amount: 800, Reward: 8000 },
+    {
+      Id: 1,
+      Name: "Motorista Júnior",
+      Amount: 500,
+      Reward: 5000,
+      Working: false,
+    },
+    {
+      Id: 2,
+      Name: "Motorista Sênior",
+      Amount: 1200,
+      Reward: 12000,
+      Working: false,
+    },
+    { Id: 3, Name: "Abastecedor", Amount: 200, Reward: 2000, Working: false },
+    { Id: 4, Name: "Carregador", Amount: 800, Reward: 8000, Working: false },
   ];
 
   const SHIPMENTS = [
@@ -132,6 +144,7 @@ if (import.meta.env.DEV && isBrowser()) {
     ],
     employees: JSON.parse(JSON.stringify(EMPLOYEES)),
     jobs: JSON.parse(JSON.stringify(JOBS_LIST)),
+    activeJob: null,
     nextJobId: 5,
     shipmentActive: false,
     stockLevel: 1,
@@ -149,7 +162,7 @@ if (import.meta.env.DEV && isBrowser()) {
     Avatar: () => "https://i.pravatar.cc/150?u=mock",
 
     Permissions: () => ({
-      "1": {
+      1: {
         Update: true,
         Stock: { View: true, Edit: true },
         Replenishment: { View: true, Import: true, Export: true },
@@ -158,7 +171,7 @@ if (import.meta.env.DEV && isBrowser()) {
         Upgrades: true,
         Employees: { View: true, Create: true, Edit: true, Dismiss: true },
       },
-      "2": {
+      2: {
         Update: false,
         Stock: { View: true, Edit: false },
         Replenishment: { View: true, Import: true, Export: false },
@@ -167,7 +180,7 @@ if (import.meta.env.DEV && isBrowser()) {
         Upgrades: false,
         Employees: { View: true, Create: false, Edit: false, Dismiss: false },
       },
-      "3": {
+      3: {
         Update: false,
         Stock: { View: true, Edit: false },
         Replenishment: { View: false, Import: false, Export: false },
@@ -204,18 +217,25 @@ if (import.meta.env.DEV && isBrowser()) {
     },
 
     Jobs: () => ({
-      Active: null,
+      Active: state.activeJob,
       Name: "Posto Central",
-      Jobs: JOBS_LIST,
+      Jobs: state.jobs,
     }),
 
     StartJob: (body) => {
       console.log("[mock] StartJob", body);
+      const job = state.jobs.find((item) => item.Id == body.Id);
+      if (!job || state.activeJob || job.Working) return false;
+      state.activeJob = job.Id;
+      job.Working = true;
       return true;
     },
 
     FinishJob: () => {
       console.log("[mock] FinishJob");
+      const job = state.jobs.find((item) => item.Id == state.activeJob);
+      if (job) job.Working = false;
+      state.activeJob = null;
       return true;
     },
 
@@ -375,7 +395,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
     CreateJob: (body) => {
       const id = state.nextJobId++;
-      state.jobs.push({ Id: id, ...body });
+      state.jobs.push({ Id: id, ...body, Working: false });
       console.log("[mock] CreateJob", body, "→ id:", id);
       return id;
     },

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import fetchNui from "@utils/fetchNui";
+import { useNuiEvent } from "@composables/useNuiEvent";
 import { formatNumber } from "@utils/formatNumber";
 import { theme } from "@stores/theme";
 import PageTitle from "@components/PageTitle";
@@ -11,6 +12,13 @@ import Jobs from "@icons/Jobs";
 const active = ref(null);
 const jobs = ref([]);
 const name = ref("");
+
+useNuiEvent("JobFinished", (payload) => {
+	active.value = null;
+	if (payload?.Id) {
+		jobs.value = jobs.value.filter((job) => job.Id !== payload.Id);
+	}
+});
 
 const toggleJob = (id) => {
   if (active.value) {
@@ -79,7 +87,10 @@ onMounted(() => {
                     ? 'bg-red-500 hover:bg-red-400 text-white'
                     : 'bg-main hover:bg-mainHover text-mainText'
               "
-              :disabled="!(!active || job.Id === active)"
+              :disabled="
+                (job.Working && job.Id !== active) ||
+                !(!active || job.Id === active)
+              "
               @click="toggleJob(job.Id)"
             >
               {{
